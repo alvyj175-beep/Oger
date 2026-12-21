@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Das Leben der Oger</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#172315;color:white}
+header{background:#263d20;padding:25px;text-align:center;border-bottom:3px solid #8aab42}
+header h1{font-size:38px;color:#b6d66b}
+nav{margin-top:20px}
+nav a{color:white;text-decoration:none;margin:15px;font-weight:bold}
+nav a:hover{color:#b6d66b}
+.hero{min-height:400px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;background:linear-gradient(135deg,#354d25,#101a10)}
+.hero h2{font-size:48px;color:#b6d66b;margin-bottom:20px}
+.hero p{font-size:20px;max-width:600px}
+button{background:#8aab42;color:#14200f;padding:14px 28px;border:none;border-radius:8px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:25px}
+button:hover{background:#b6d66b}
+.shop{padding:50px 20px;text-align:center}
+.shop h2{color:#b6d66b;font-size:35px;margin-bottom:35px}
+.products{display:flex;justify-content:center;flex-wrap:wrap;gap:25px}
+.product{background:#293d25;padding:25px;width:250px;border-radius:15px;border:1px solid #647c42}
+.product h3{color:#b6d66b;margin-bottom:15px}
+.product p{margin:10px 0}
+.product button{margin-top:10px}
+.about{background:#263d20;padding:60px 20px;text-align:center}
+.about h2{color:#b6d66b;margin-bottom:20px}
+footer{background:#101a10;text-align:center;padding:25px;color:#aaa}
+#cart{color:#b6d66b;margin-top:15px}
+@media(max-width:600px){header h1{font-size:28px}.hero h2{font-size:34px}nav a{display:inline-block;margin:8px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Das Leben der Oger</h1>
+  <nav>
+    <a href="#start">Start</a>
+    <a href="#shop">Oger-Shop</a>
+    <a href="#about">Über uns</a>
+  </nav>
+</header>
+<section class="hero" id="start">
+  <h2>Willkommen in der Welt der Oger!</h2>
+  <p>Entdecke die fantastische Welt der Oger. Hier findest du alles, was ein echter Oger braucht!</p>
+  <button onclick="location.href='#shop'">Zum Oger-Shop</button>
+</section>
+<section class="shop" id="shop">
+  <h2>🛒 Der Oger-Shop</h2>
+  <div class="products">
+    <div class="product">
+      <h3>Oger-Trank</h3><p>Der legendäre Krafttrank.</p><p><b>5,99 €</b></p>
+      <button onclick="addToCart('Oger-Trank')">Kaufen</button>
+    </div>
+    <div class="product">
+      <h3>Oger-Stiefel</h3><p>Perfekt für lange Sumpfwanderungen.</p><p><b>19,99 €</b></p>
+      <button onclick="addToCart('Oger-Stiefel')">Kaufen</button>
+    </div>
+    <div class="product">
+      <h3>Oger-Keule</h3><p>Ein echter Klassiker.</p><p><b>29,99 €</b></p>
+      <button onclick="addToCart('Oger-Keule')">Kaufen</button>
+    </div>
+  </div>
+  <h3 id="cart" aria-live="polite">Warenkorb: 0 Artikel</h3>
+</section>
+<section class="about" id="about">
+  <h2>Über die Oger</h2>
+  <p>Oger sind starke, geheimnisvolle Wesen. Willkommen in ihrer einzigartigen Welt!</p>
+</section>
+<footer><p>© 2026 Das Leben der Oger | Alle Rechte vorbehalten</p></footer>
+<script>
+let cart=[];
+function addToCart(product){
+  cart.push(product);
+  document.getElementById("cart").innerText="Warenkorb: "+cart.length+" Artikel";
+  alert(product+" wurde zum Warenkorb hinzugefügt!");
+}
+</script>
+</body>
+</html>
